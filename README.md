@@ -11,6 +11,26 @@
 
 ---
 
+## What It Does
+
+`quasarpq-backend` is the off-chain coordination, cryptography SDK, and risk-auditing engine for **QuasarPQ** (`quasarpq-labs`). It provides:
+1. A **Stellar Quantum-Exposure Scanner** that inspects live Horizon ledger data to score any `G...` address's quantum vulnerability.
+2. A **TypeScript WOTS+ / Merkle SDK** with byte-for-byte parity with `quasarpq-contracts`.
+3. An **Atomic OTS Leaf Reservation Service** backed by SQLite (`BEGIN IMMEDIATE`) so one-time signature indices are never reused across concurrent signing sessions.
+
+## The Problem It Solves
+
+1. **Invisible Quantum Risk:** Most Stellar users don't know whether their `G...` account has already exposed Ed25519 signatures on the public ledger or how exposed their holdings are to future Shor's algorithm attacks.
+2. **Catastrophic OTS Key Reuse:** Hash-based one-time signatures (WOTS+) become completely forgeable if the same leaf index is ever used twice—making atomic off-chain leaf coordination essential for multi-tab or multi-device wallets.
+
+## Who It Is For
+
+- **Stellar Users & Security Auditors** scanning `G...` accounts for quantum exposure and migration readiness.
+- **Wallet & dApp Developers** integrating post-quantum WOTS+ signing and Soroban smart-vault state tracking via a clean REST API.
+- **Drips Wave Open-Source Contributors** working on TypeScript, Hono APIs, SQLite/Postgres state locking, and Horizon analytics.
+
+---
+
 ## Ecosystem Repositories
 
 | Repository | Purpose | Stack |
